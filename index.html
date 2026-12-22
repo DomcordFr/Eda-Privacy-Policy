@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Eda</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Backgrounds */
+            --bg-primary: #050505;
+            --bg-secondary: #0A0A0A;
+            --bg-callout: #111111;
+            
+            /* Typography */
+            --text-primary: #FAFAFA;
+            --text-secondary: #A0A0A0;
+            
+            /* Accents */
+            --accent: #CBAE91; /* Light Coffee */
+            
+            --divider: rgba(250, 250, 250, 0.1);
+            
+            /* Fonts */
+            --font-primary: 'Cormorant Garamond', serif;
+            --font-secondary: 'Geist', sans-serif;
+            
+            /* Animation */
+            --easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-secondary);
+            font-size: 16px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Subtle Noise Texture */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.02;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 50;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--divider);
+            transition: padding 0.4s var(--easing), background 0.4s var(--easing);
+        }
+
+        .header.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: padding 0.4s var(--easing);
+        }
+
+        .header.scrolled .header-inner {
+            padding: 1rem 5vw;
+        }
+
+        .brand {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        .btn-text {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            position: relative;
+            padding-bottom: 2px;
+            transition: color 0.3s var(--easing);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0%; height: 1px;
+            background: var(--accent);
+            transition: width 0.3s var(--easing);
+        }
+        
+        .btn-text:hover {
+            color: var(--accent);
+            transform: translateX(2px);
+        }
+        
+        .btn-text:hover::after {
+            width: 100%;
+        }
+
+        .mobile-progress-track {
+            display: none;
+            width: 100%;
+            height: 1px;
+            background: var(--divider);
+        }
+        
+        .mobile-progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transform-origin: left;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 5vw;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            max-width: 1000px;
+            max-height: 1000px;
+            background: radial-gradient(circle, rgba(203, 174, 145, 0.08) 0%, rgba(203, 174, 145, 0.02) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            animation: breathe 8s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .hero-title {
+            font-family: var(--font-primary);
+            font-weight: 300;
+            font-size: clamp(3.5rem, 8vw, 7.5rem);
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-primary);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            color: var(--text-secondary);
+            font-weight: 300;
+            max-width: 650px;
+            margin: 0 auto 3.5rem auto;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .meta-divider {
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.8;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes scrollPulse {
+            0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+            50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+            100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+        }
+
+        .hero .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .hero .reveal:nth-child(2) { transition-delay: 0.3s; }
+        .hero .reveal:nth-child(3) { transition-delay: 0.5s; }
+
+        /* Layout */
+        .layout-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 8rem;
+            padding: 0 5vw 8rem;
+        }
+
+        /* TOC */
+        .toc-sidebar {
+            position: sticky;
+            top: 140px;
+            height: max-content;
+            display: flex;
+            gap: 2.5rem;
+            align-items: stretch;
+        }
+
+        .toc-progress-track {
+            width: 1px;
+            background: var(--divider);
+            position: relative;
+        }
+
+        .toc-progress-fill {
+            width: 1px;
+            background: var(--accent);
+            position: absolute;
+            top: 0; left: 0;
+            height: 0%;
+        }
+
+        .toc {
+            flex-grow: 1;
+        }
+
+        .toc-header-desktop {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            opacity: 0.6;
+        }
+
+        .toc-mobile-toggle {
+            display: none;
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-align: left;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            cursor: pointer;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .toc-mobile-toggle:focus-visible {
+            color: var(--accent);
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s var(--easing);
+            display: flex;
+            align-items: center;
+        }
+        
+        .toc-mobile-toggle[aria-expanded="true"] .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .toc-content {
+            display: grid;
+            grid-template-rows: 1fr;
+            transition: grid-template-rows 0.4s var(--easing);
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        .toc-link {
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            padding: 0.6rem 0;
+            font-size: 0.85rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .toc-link-num {
+            font-family: var(--font-primary);
+            font-size: 0.8rem;
+            opacity: 0.4;
+            transition: opacity 0.3s ease, color 0.3s ease;
+        }
+
+        .toc-link:hover, .toc-link:focus-visible {
+            color: var(--text-primary);
+            outline: none;
+            transform: translateX(4px);
+        }
+
+        .toc-link:hover .toc-link-num {
+            opacity: 0.8;
+        }
+
+        .toc-link.active {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+        
+        .toc-link.active .toc-link-num {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* Article */
+        .article {
+            width: 100%;
+        }
+
+        .policy-section {
+            margin-bottom: 6rem;
+            padding-top: 5rem;
+            border-top: 1px solid var(--divider);
+            scroll-margin-top: 120px;
+        }
+
+        .policy-section:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .spacer-section {
+            margin-top: 8rem;
+            margin-bottom: 8rem;
+            border-top: none;
+        }
+
+        .section-meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-primary);
+            font-weight: 300;
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            line-height: 1.1;
+            margin-bottom: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+            max-width: 760px;
+        }
+
+        @media (min-width: 1024px) {
+            .policy-section {
+                display: grid;
+                grid-template-columns: 1fr 2.2fr;
+                grid-template-areas: 
+                    "meta content"
+                    "title content";
+                gap: 0 5rem;
+                align-items: start;
+            }
+            .section-meta { 
+                grid-area: meta; 
+                margin-bottom: 2rem; 
+            }
+            .section-title { 
+                grid-area: title; 
+                margin-bottom: 0; 
+                position: sticky;
+                top: 140px;
+                padding-bottom: 2rem;
+            }
+            .section-content { 
+                grid-area: content; 
+            }
+            
+            /* The last section "reach us" doesn't need to follow the meta/title/content grid since it's a spacer */
+            .spacer-section {
+                display: block;
+            }
+        }
+
+        .section-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-content strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .section-content a:not(.btn-primary):not(.btn-secondary) {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent);
+            transition: color 0.3s var(--easing), border-color 0.3s var(--easing);
+        }
+
+        .section-content a:not(.btn-primary):not(.btn-secondary):hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Lists */
+        .editorial-list {
+            list-style: none;
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .editorial-list li {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .list-title {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .list-body {
+            color: var(--text-secondary);
+        }
+
+        .list-why {
+            font-size: 0.9rem;
+            color: var(--accent);
+            background: rgba(203, 174, 145, 0.05);
+            padding: 1rem 1.25rem;
+            border-left: 1px solid var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        .nested-list {
+            list-style: none;
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .nested-list li {
+            position: relative;
+        }
+
+        .nested-list li::before {
+            content: '—';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--accent);
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin-top: 1.5rem;
+            padding-left: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .bullet-list li {
+            position: relative;
+        }
+        
+        .bullet-list li::before {
+            content: '•';
+            position: absolute;
+            left: -1.5rem;
+            color: var(--accent);
+        }
+
+        /* Callout */
+        .callout {
+            background: var(--bg-callout);
+            border: 1px solid var(--accent);
+            border-radius: 0;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .callout-title {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .callout-content {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Reach Us Grid */
+        .reach-us-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding-top: 4rem;
+            border-top: 1px solid var(--accent);
+        }
+
+        @media (min-width: 768px) {
+            .reach-us-grid {
+                grid-template-columns: 1.5fr 1fr;
+                align-items: center;
+                gap: 4rem;
+            }
+        }
+
+        .reach-us-title {
+            font-family: var(--font-primary);
+            font-weight: 300;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .reach-us-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 400px;
+        }
+
+        .reach-us-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        @media (min-width: 600px) {
+            .reach-us-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: flex-start;
+            }
+            .reach-us-actions > a {
+                width: max-content;
+            }
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            padding: 1.25rem 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 0;
+            text-decoration: none;
+            transition: all 0.4s var(--easing);
+        }
+
+        .btn-primary:hover {
+            transform: translateX(4px);
+            background: var(--accent);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--accent);
+            padding: 1.25rem 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 0;
+            text-decoration: none;
+            transition: all 0.4s var(--easing);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+            transform: translateX(4px);
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--divider);
+            padding: 8rem 5vw 4rem;
+            background: var(--bg-secondary);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-statement {
+            font-family: var(--font-primary);
+            font-weight: 300;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 6rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-col {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .footer-col.right {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+
+        .footer-col a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s var(--easing);
+        }
+
+        .footer-col a:hover {
+            color: var(--text-primary);
+        }
+
+        .back-to-top {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-secondary);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            transition: color 0.3s var(--easing);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-to-top:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 1s var(--easing), transform 1s var(--easing);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .hero-glow, .btn-text:hover, .back-to-top:hover {
+                transform: none !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1023px) {
+            .title { display: none; }
+            
+            .layout-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .toc-sidebar {
+                top: 58px;
+                background: rgba(5, 5, 5, 0.95);
+                backdrop-filter: blur(12px);
+                margin: 0 -5vw;
+                padding: 2.1rem 5vw 1rem 5vw;
+                border-bottom: 1px solid var(--divider);
+                z-index: 40;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .toc-progress-track, .toc-header-desktop {
+                display: none;
+            }
+            
+            .toc-mobile-toggle {
+                display: flex;
+                padding: 0;
+                line-height: 1;
+                align-items: center;
+            }
+            
+            .toc-mobile-label {
+                line-height: 1;
+                margin-top: 1px;
+            }
+            
+            .toc-content {
+                grid-template-rows: 0fr;
+                padding-bottom: 0;
+                margin-top: 0;
+            }
+            
+            .toc-content.expanded {
+                grid-template-rows: 1fr;
+                padding-bottom: 0.5rem;
+                margin-top: 1.5rem;
+            }
+            
+            .mobile-progress-track {
+                display: block;
+                position: absolute;
+                bottom: -1px; left: 0;
+            }
+            
+            .article {
+                max-width: 100%;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 4rem;
+            }
+            
+            .footer-col {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .footer-col.right {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero {
+                min-height: 100svh;
+            }
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .policy-section {
+                margin-bottom: 4.5rem;
+            }
+            .callout {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="brand">Eda <span style="font-weight: 300; opacity: 0.5; margin: 0 0.4rem; font-family: var(--font-secondary); font-size: 0.9rem;">&times;</span> Dominion</div>
+            <div class="title" style="margin-left: auto;">Privacy Policy</div>
+        </div>
+        <div class="mobile-progress-track">
+            <div class="mobile-progress-fill" id="mobile-progress"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <h1 class="hero-title reveal">Privacy, Explained.</h1>
+            <p class="hero-subtitle reveal">How we collect, use, protect, and respect your information.</p>
+            <div class="hero-meta reveal">
+                <span>Privacy Policy</span>
+                <span class="meta-divider"></span>
+                <span>Last updated &mdash; September 2026</span>
+            </div>
+        </div>
+        <div class="scroll-indicator reveal" style="transition-delay: 0.7s;">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <div class="layout-container">
+        <aside class="toc-sidebar">
+            <div class="toc-progress-track">
+                <div class="toc-progress-fill" id="toc-progress"></div>
+            </div>
+            <nav class="toc" id="toc" aria-label="Table of Contents">
+                <div class="toc-header-desktop">On this page</div>
+                <button class="toc-mobile-toggle" aria-expanded="false" id="toc-toggle">
+                    <span class="toc-mobile-label">On this page</span>
+                    <span class="toggle-icon">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 1V11M1 6H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </button>
+                <div class="toc-content" id="toc-content">
+                    <ul class="toc-list" id="toc-list">
+                        <li><a href="#section-01" class="toc-link"><span class="toc-link-num">01</span><span class="toc-link-text">Data Collection</span></a></li>
+                        <li><a href="#section-02" class="toc-link"><span class="toc-link-num">02</span><span class="toc-link-text">Legal Basis</span></a></li>
+                        <li><a href="#section-03" class="toc-link"><span class="toc-link-num">03</span><span class="toc-link-text">Exemptions</span></a></li>
+                        <li><a href="#section-04" class="toc-link"><span class="toc-link-num">04</span><span class="toc-link-text">Data Retention</span></a></li>
+                        <li><a href="#section-05" class="toc-link"><span class="toc-link-num">05</span><span class="toc-link-text">Security &amp; No Sharing</span></a></li>
+                        <li><a href="#section-06" class="toc-link"><span class="toc-link-num">06</span><span class="toc-link-text">Children's Privacy</span></a></li>
+                        <li><a href="#section-07" class="toc-link"><span class="toc-link-num">07</span><span class="toc-link-text">Changes to Policy</span></a></li>
+                        <li><a href="#section-08" class="toc-link"><span class="toc-link-num">08</span><span class="toc-link-text">Contact</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="article">
+            
+            <section id="section-01" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 01</div>
+                <h2 class="section-title reveal">Comprehensive Data Collection &amp; Purpose</h2>
+                <div class="section-content reveal">
+                    <p>Eda operates under a strict data-minimization framework in compliance with Discord Developer Policy 15. We explicitly avoid broad surveillance or bulk logging of casual conversations. We only collect and process data that is strictly necessary for server moderation, security, and utility functions:</p>
+                    
+                    <ul class="editorial-list">
+                        <li>
+                            <span class="list-title">Message Caching for Audit Logs</span>
+                            <span class="list-body">To reliably provide deleted and edited message tracking for moderators, Eda temporarily caches message content (including text, timestamps, and attachment URLs) in RAM, utilizing a temporary, isolated SQLite database fallback. This localized caching ensures that moderation logs accurately capture original messages before they are permanently deleted by users or AutoMod filters. 
+                                <br><br><em>Note:</em> <strong>Once an audited event (like a flagged edit or deletion) is securely forwarded to our internal staff log channels by Eda, it remains there as a permanent Discord message for formal moderation record-keeping.</strong></span>
+                        </li>
+                        <li>
+                            <span class="list-title">Ticket Transcripts</span>
+                            <span class="list-body">When a user utilizes the internal Ticket System to contact staff, the conversation within the isolated ticket thread is compiled into a secure transcript upon closing. This transcript is securely stored and retained indefinitely for administrative record-keeping, dispute resolution, quality assurance, and moderation review unless deletion is requested by the user or server administrators. Users are explicitly notified of this transcription process immediately upon opening a ticket.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Moderation History &amp; Member Tracking</span>
+                            <span class="list-body">Official infractions (warns, mutes, kicks, bans, and timeouts) are permanently stored in our secure database. This data is strictly linked to your public Discord User ID to maintain an accurate historical moderation record. Permanent retention is required under our legitimate interest to maintain an accurate cross-session moderation history, enforce server rules, and prevent repeat-offender ban evasion. We also log role states to enforce "sticky roles" (automatically restoring a user's roles if they attempt to bypass a punishment by leaving and rejoining the server).</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Verification &amp; Quarantine Processing</span>
+                            <span class="list-body">On server join, we evaluate member eligibility against verification criteria. Members who do not meet the threshold are temporarily assigned a quarantine role pending review. Join-event member data is processed in real time and not stored beyond what is necessary for role assignment and security screening.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-02" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 02</div>
+                <h2 class="section-title reveal">Legal Basis for Processing</h2>
+                <div class="section-content reveal">
+                    <p>Under the General Data Protection Regulation (GDPR) and similar frameworks, we process your data under the legal basis of <strong>Legitimate Interest</strong>. Our legitimate interest is to provide robust security, enforce server rules, prevent malicious behavior, and maintain a safe community environment for the Dominion Discord server.</p>
+                </div>
+            </section>
+
+            <section id="section-03" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 03</div>
+                <h2 class="section-title reveal">Exemptions &amp; Dropped Data</h2>
+                <div class="section-content reveal">
+                    <p>To further minimize our data footprint, certain data is explicitly dropped before processing:</p>
+                    <ul class="editorial-list">
+                        <li>
+                            <span class="list-title">Bot Clutter</span>
+                            <span class="list-body">Messages generated by designated automated bots, webhooks, or system integrations are dropped entirely before the caching phase and never enter our localized databases or memory streams.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-04" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 04</div>
+                <h2 class="section-title reveal">Strict Data Retention &amp; Deletion Rights</h2>
+                <div class="section-content reveal">
+                    <p>We adhere to strict retention schedules based on operational necessity and the security requirements of the server:</p>
+                    <ul class="editorial-list">
+                        <li>
+                            <span class="list-title">Caching Purge Schedule</span>
+                            <span class="list-body">Cached message content retained solely for edit/delete tracking is automatically and permanently purged from our temporary SQLite database after a maximum of <strong>14 days</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Ticket Transcript Retention</span>
+                            <span class="list-body">Closed ticket transcripts are retained indefinitely for administrative record-keeping, user dispute resolution, and security auditing, unless manual deletion is requested via ticket or support inquiry.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Log Channel Retention</span>
+                            <span class="list-body">Messages actively flagged and forwarded by Eda into internal staff log channels (e.g., edit/delete alert feeds, AutoMod triggers) act as official server security records. These are kept indefinitely within Discord's infrastructure unless manually deleted by a Dominion administrator.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Your Right to Deletion</span>
+                            <span class="list-body">You have the right to request the immediate deletion of your temporarily cached message data from our local database. You can trigger this at any time by executing the <strong><code>/request-deletion</code></strong> command within the server.</span>
+                            
+                            <ul class="nested-list">
+                                <li>Using this command forwards a formal, interactive request card to our Watchtower administrators.</li>
+                                <li>Administrators will review and click an "Approve" button to securely execute the purge of your cached chat logs from our localized storage.</li>
+                            </ul>
+                            
+                            <div class="callout" style="margin-top: 1.5rem;">
+                                <div class="callout-title">Deletion Scope &amp; Exemption</div>
+                                <div class="callout-content">
+                                    The <code>/request-deletion</code> command purges your cached message content and temporary chat logs from local SQLite storage only. Formal moderation records (warns, mutes, kicks, bans, timeouts, and associated case logs) are retained regardless of this request to preserve historical server security and prevent repeat-offender evasion under our legitimate interest.
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-05" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 05</div>
+                <h2 class="section-title reveal">Security Measures &amp; No Data Sharing</h2>
+                <div class="section-content reveal">
+                    <p>Your data remains strictly within our ecosystem.</p>
+                    <ul class="editorial-list">
+                        <li>
+                            <span class="list-title">Zero Third-Party Commercialization</span>
+                            <span class="list-body">We <strong>do not</strong> sell, license, share, or disclose your API Data, message content, or metadata to data brokers, advertising networks, or any third-party processors.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">No AI Training</span>
+                            <span class="list-body">Absolutely no message content, user data, or behavioral metadata is extracted or used to train machine learning models, generative AI, or language models.</span>
+                        </li>
+                        <li>
+                            <span class="list-title">Infrastructure Security</span>
+                            <span class="list-body">All processed data is stored locally on the Operator's isolated, self-hosted server infrastructure utilizing a secure SQLite database. We do not rely on third-party cloud database providers (like AWS or MongoDB Atlas), significantly reducing the attack surface. Access to the host server is strictly restricted to authorized Dominion operators.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-06" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 06</div>
+                <h2 class="section-title reveal">Children's Privacy</h2>
+                <div class="section-content reveal">
+                    <p>Eda operates exclusively on the Discord platform, which explicitly requires all users to be at least 13 years old (or older, depending on local laws). Eda is not directed at children, and we do not knowingly collect personal data from anyone under the required minimum age.</p>
+                </div>
+            </section>
+
+            <section id="section-07" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 07</div>
+                <h2 class="section-title reveal">Changes to this Policy</h2>
+                <div class="section-content reveal">
+                    <p>We may update this Privacy Policy to reflect changes in our data processing practices or Discord's Developer Terms. Any significant updates will be communicated via official announcements in the Dominion Discord server. Continued use of the server and Eda's services after these changes constitutes your acceptance of the revised policy.</p>
+                </div>
+            </section>
+
+            <section id="section-08" class="policy-section">
+                <div class="section-meta reveal">LEGAL / 08</div>
+                <h2 class="section-title reveal">Contact Information</h2>
+                <div class="section-content reveal">
+                    <p>If you have extensive questions about this policy, require further clarification on our data processing methods, or need to issue a manual data deletion request that bypasses the automated command, please reach out to us.</p>
+                    
+                    <div class="reach-us-actions" style="margin-top: 3rem;">
+                        <a href="mailto:support@domcord.org" class="btn-primary">
+                            <span>Email Support</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </a>
+                        <a href="https://discord.gg/domcord" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+                            <span>Join Discord</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <h2 class="footer-statement reveal">Your privacy matters.</h2>
+            <div class="footer-links reveal">
+                <div class="footer-col">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="mailto:support@domcord.org">Contact</a>
+                </div>
+                <div class="footer-col right">
+                    <button class="back-to-top" id="back-to-top">Back to top <span>&uarr;</span></button>
+                    <div class="copyright">&copy; 2026 Eda Bot</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer for scroll reveals
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            // Respect prefers-reduced-motion
+            const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (!mediaQuery.matches) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, revealOptions);
+
+                reveals.forEach(el => revealObserver.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('active'));
+            }
+
+            // Intersection Observer for TOC active states
+            const sections = document.querySelectorAll('.policy-section');
+            const tocLinks = document.querySelectorAll('.toc-link');
+
+            const tocObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        tocLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -75% 0px' });
+
+            sections.forEach(section => tocObserver.observe(section));
+
+            // Scroll Progress and Header states
+            const header = document.getElementById('header');
+            const mobileProgress = document.getElementById('mobile-progress');
+            const tocProgress = document.getElementById('toc-progress');
+
+            const updateScroll = () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                
+                if (mobileProgress) mobileProgress.style.width = scrolled + '%';
+                if (tocProgress) tocProgress.style.height = scrolled + '%';
+            };
+
+            window.addEventListener('scroll', updateScroll, { passive: true });
+            updateScroll(); // init
+
+            // Mobile TOC toggle
+            const tocToggle = document.getElementById('toc-toggle');
+            const tocContent = document.getElementById('toc-content');
+            
+            if (tocToggle) {
+                tocToggle.addEventListener('click', () => {
+                    const isExpanded = tocToggle.getAttribute('aria-expanded') === 'true';
+                    tocToggle.setAttribute('aria-expanded', !isExpanded);
+                    tocContent.classList.toggle('expanded');
+                });
+            }
+
+            // Close Mobile TOC and smooth scroll on link click
+            tocLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (window.innerWidth <= 1023 && tocToggle) {
+                        tocToggle.setAttribute('aria-expanded', 'false');
+                        tocContent.classList.remove('expanded');
+                    }
+                    
+                    if (targetSection) {
+                        // Wait for the menu closing reflow to finish before scrolling
+                        setTimeout(() => {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }, 100); // slightly longer to ensure smooth CSS transition completion
+                    }
+                });
+            });
+
+            // Back to top
+            const backToTop = document.getElementById('back-to-top');
+            if (backToTop) {
+                backToTop.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
